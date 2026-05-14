@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JusAtrai - Captação Orgânica de Clientes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Spinner */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #2563eb;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 h-screen flex overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar bg-slate-900 text-white w-64 flex-shrink-0 fixed md:relative z-20 h-full flex flex-col shadow-xl">
+        <div class="p-6 flex items-center justify-between border-b border-slate-700">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-scale-balanced text-blue-400 text-2xl"></i>
+                <span class="text-xl font-bold tracking-wider">Jus<span class="text-blue-400">Atrai</span></span>
+            </div>
+            <button id="closeSidebarBtn" class="md:hidden text-gray-400 hover:text-white">
+                <i class="fa-solid fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1">
+                <li>
+                    <a href="#" class="block px-6 py-3 text-gray-300 hover:bg-slate-800 hover:text-white hover:border-l-4 border-blue-500 transition-colors bg-slate-800 border-l-4 text-white">
+                        <i class="fa-solid fa-lightbulb w-5 mr-3"></i> Ideias de Conteúdo
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="block px-6 py-3 text-gray-300 hover:bg-slate-800 hover:text-white hover:border-l-4 border-transparent hover:border-blue-500 transition-colors">
+                        <i class="fa-solid fa-pen-nib w-5 mr-3"></i> Gerador de Artigos
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="block px-6 py-3 text-gray-300 hover:bg-slate-800 hover:text-white hover:border-l-4 border-transparent hover:border-blue-500 transition-colors">
+                        <i class="fa-solid fa-magnifying-glass w-5 mr-3"></i> Otimizador SEO
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="block px-6 py-3 text-gray-300 hover:bg-slate-800 hover:text-white hover:border-l-4 border-transparent hover:border-blue-500 transition-colors">
+                        <i class="fa-brands fa-whatsapp w-5 mr-3"></i> Link de Captação
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="p-4 border-t border-slate-700 text-xs text-gray-400 text-center">
+            &copy; 2026 JusAtrai App<br>Foco em Captação Orgânica
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col h-full relative overflow-hidden">
+        
+        <!-- Header -->
+        <header class="bg-white shadow-sm z-10 flex items-center justify-between p-4 md:px-8">
+            <div class="flex items-center">
+                <button id="openSidebarBtn" class="md:hidden text-gray-500 hover:text-gray-700 mr-4">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <h1 class="text-xl font-semibold text-gray-800 hidden sm:block">Painel de Captação Orgânica</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="text-sm text-gray-500 hidden sm:block">Dr(a). Carlos Silva</div>
+                <div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold border border-blue-200">
+                    CS
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 bg-gray-50">
+            <div class="max-w-4xl mx-auto space-y-6 fade-in">
+                
+                <!-- Identificação da Dor -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                    <h2 class="text-lg font-semibold text-gray-800 mb-2 border-b pb-2 flex items-center">
+                        <i class="fa-solid fa-bullseye text-red-500 mr-2"></i> O Problema
+                    </h2>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        A maior dor dos advogados iniciantes ou com baixo orçamento é o <strong>alto custo de aquisição de clientes (CAC) através de tráfego pago</strong> (Google Ads, Meta Ads). Concorrer em leilões de palavras-chave jurídicas é extremamente caro. A solução sustentável é construir <strong>Autoridade e Presença Orgânica</strong> através de Marketing de Conteúdo focado nas dúvidas reais do seu cliente ideal.
+                    </p>
+                    <div class="bg-blue-50 border border-blue-100 text-blue-800 text-sm p-4 rounded-lg flex items-start">
+                        <i class="fa-solid fa-circle-info mt-1 mr-3 text-blue-500"></i>
+                        <p>O <strong>JusAtrai</strong> ajuda você a descobrir exatamente o que seus potenciais clientes estão pesquisando no Google e gera estruturas de artigos otimizados para atraí-los para o seu WhatsApp sem pagar por cliques.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 1: Descobridor de Dúvidas (SEO) -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-lightbulb text-yellow-500 mr-2"></i> Descobridor de Dúvidas (Foco no Cliente)
+                    </h2>
+                    <p class="text-sm text-gray-500 mb-4">Digite sua área de atuação ou um termo geral para encontrar as perguntas que as pessoas estão fazendo no Google.</p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="areaAtuacao" placeholder="Ex: Direito do Consumidor, Divórcio, Voo atrasado..." class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <button id="btnGerarIdeias" onclick="gerarIdeiasConteudo()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition-colors flex items-center justify-center shadow-md">
+                            <span id="btnGerarIdeiasText"><i class="fa-solid fa-search mr-2"></i> Buscar Ideias</span>
+                        </button>
+                    </div>
+
+                    <!-- Resultados de Ideias -->
+                    <div id="resultadoIdeias" class="mt-6 hidden">
+                        <h3 class="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wider">Tópicos em Alta (Baixa Concorrência)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="listaIdeias">
+                            <!-- Ideias serão injetadas aqui -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Estruturador de Artigo Otimizado -->
+                <div id="secaoEstruturador" class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hidden fade-in">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold text-gray-800 flex items-center">
+                            <i class="fa-solid fa-pen-nib text-green-500 mr-2"></i> Estruturador de Artigo SEO
+                        </h2>
+                        <span class="text-xs font-semibold bg-green-100 text-green-800 px-2 py-1 rounded-full border border-green-200">Pronto para Blog/LinkedIn</span>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
+                        <p class="text-sm text-gray-600 mb-1">Tópico Selecionado:</p>
+                        <p id="topicoSelecionado" class="font-bold text-gray-800 text-lg"></p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Título Magnético (H1)</label>
+                            <input type="text" id="artigoTitulo" class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white" readonly>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Estrutura Recomendada (Esboço)</label>
+                            <div id="artigoEstrutura" class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white text-sm text-gray-700 h-48 overflow-y-auto whitespace-pre-wrap"></div>
+                        </div>
+                        
+                        <!-- Call to Action Generator -->
+                        <div class="border-t pt-4 mt-4">
+                            <h3 class="text-md font-semibold text-gray-800 mb-3 flex items-center">
+                                <i class="fa-solid fa-magnet text-blue-500 mr-2"></i> Chamada para Ação (CTA) para WhatsApp
+                            </h3>
+                            <p class="text-xs text-gray-500 mb-3">Coloque este texto no final do seu artigo para converter o leitor em um contato quente.</p>
+                            
+                            <div class="flex flex-col sm:flex-row gap-3 mb-3">
+                                <input type="text" id="numeroWhatsapp" placeholder="Seu WhatsApp (Ex: 11999999999)" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <button onclick="gerarCTA()" class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition-colors shadow-md">
+                                    <i class="fa-brands fa-whatsapp mr-1"></i> Gerar Link
+                                </button>
+                            </div>
+                            
+                            <div id="resultadoCTA" class="hidden bg-gray-50 p-4 border border-gray-200 rounded-lg relative">
+                                <p id="textoCTA" class="text-sm font-medium text-gray-800 pr-10"></p>
+                                <button onclick="copiarCTA()" class="absolute top-4 right-4 text-gray-400 hover:text-blue-600" title="Copiar para área de transferência">
+                                    <i class="fa-regular fa-copy text-lg"></i>
+                                </button>
+                                <div id="msgCopiado" class="absolute top-1 right-12 text-xs text-green-600 font-bold hidden bg-green-50 px-2 py-1 rounded">Copiado!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Overlay para mobile -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-10 hidden md:hidden"></div>
+
+    <script>
+        // --- Lógica de Interface (Sidebar) ---
+        const sidebar = document.getElementById('sidebar');
+        const openSidebarBtn = document.getElementById('openSidebarBtn');
+        const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('hidden');
+        }
+
+        openSidebarBtn.addEventListener('click', toggleSidebar);
+        closeSidebarBtn.addEventListener('click', toggleSidebar);
+        sidebarOverlay.addEventListener('click', toggleSidebar);
+
+        // --- Lógica de Negócio (Simuladores) ---
+
+        // Banco de dados simulado de intenções de busca baseadas em áreas
+        const dbIdeias = {
+            'consumidor': [
+                "Comprei e me arrependi, posso devolver em loja física?",
+                "Voo cancelado: quais são os meus direitos de indenização?",
+                "Nome negativado indevidamente no Serasa, o que fazer?",
+                "Como processar plano de saúde por negativa de cirurgia?"
+            ],
+            'familia': [
+                "Como funciona a guarda compartilhada de bebê?",
+                "Divórcio litigioso demora quanto tempo em 2026?",
+                "Pai não paga pensão há 3 meses, posso proibir visita?",
+                "Como pedir revisão de pensão alimentícia por desemprego?"
+            ],
+            'trabalho': [
+                "Fui demitido sem justa causa, quais meus direitos?",
+                "Trabalho sem carteira assinada, tenho direito a acerto?",
+                "Assédio moral no trabalho por metas abusivas, como provar?",
+                "Doença ocupacional (Burnout) dá direito a estabilidade?"
+            ],
+            'imobiliario': [
+                "Inquilino não paga aluguel há 2 meses, como despejar?",
+                "Atraso na entrega do imóvel na planta, cabe dano moral?",
+                "Como funciona a usucapião familiar em caso de abandono?",
+                "Contrato de gaveta tem validade jurídica em divórcio?"
+            ],
+            'default': [
+                "Preciso de advogado para ir no juizado especial (pequenas causas)?",
+                "Como saber se um processo está andando na justiça?",
+                "Quanto custa para contratar um advogado particular?",
+                "Posso trocar de advogado no meio do processo?"
+            ]
+        };
+
+        function gerarIdeiasConteudo() {
+            const inputArea = document.getElementById('areaAtuacao').value.toLowerCase().trim();
+            const btn = document.getElementById('btnGerarIdeias');
+            const btnText = document.getElementById('btnGerarIdeiasText');
+            const resultado = document.getElementById('resultadoIdeias');
+            const lista = document.getElementById('listaIdeias');
+            const secaoEstruturador = document.getElementById('secaoEstruturador');
+
+            if (!inputArea) {
+                mostrarAlerta('Por favor, digite uma área de atuação ou tema.');
+                return;
+            }
+
+            // UI Feedback
+            btn.disabled = true;
+            btnText.innerHTML = '<span class="loader"></span> Buscando...';
+            resultado.classList.add('hidden');
+            secaoEstruturador.classList.add('hidden');
+
+            // Simula uma busca em API de SEO (ex: Ubersuggest, AnswerThePublic)
+            setTimeout(() => {
+                let ideias = [];
+                // Lógica simples de matching de palavras
+                if(inputArea.includes('consumidor') || inputArea.includes('voo') || inputArea.includes('compr')) ideias = dbIdeias['consumidor'];
+                else if(inputArea.includes('familia') || inputArea.includes('divorcio') || inputArea.includes('pensao')) ideias = dbIdeias['familia'];
+                else if(inputArea.includes('trabalho') || inputArea.includes('demissao') || inputArea.includes('emprego')) ideias = dbIdeias['trabalho'];
+                else if(inputArea.includes('imoveis') || inputArea.includes('imobiliario') || inputArea.includes('aluguel')) ideias = dbIdeias['imobiliario'];
+                else ideias = dbIdeias['default'].map(i => `${inputArea}? Veja a resposta. (${i})`); // Fallback dinâmico
+
+                // Limpa lista
+                lista.innerHTML = '';
+
+                // Popula lista
+                ideias.forEach((ideia, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'bg-white border border-gray-200 p-4 rounded-lg hover:border-blue-500 hover:shadow-md transition-all cursor-pointer group';
+                    
+                    // Simula dados de SEO
+                    const volumeBusca = Math.floor(Math.random() * (1500 - 200 + 1) + 200);
+                    const dificuldade = ['Baixa', 'Média'][Math.floor(Math.random() * 2)];
+                    const corDificuldade = dificuldade === 'Baixa' ? 'text-green-600' : 'text-yellow-600';
+
+                    div.innerHTML = `
+                        <p class="font-medium text-gray-800 text-sm mb-2 group-hover:text-blue-600 transition-colors">${ideia}</p>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-gray-500"><i class="fa-solid fa-chart-line mr-1"></i> Vol: ~${volumeBusca}/mês</span>
+                            <span class="${corDificuldade} bg-gray-50 px-2 py-1 rounded font-semibold border border-gray-100">Dif: ${dificuldade}</span>
+                        </div>
+                        <button class="mt-3 w-full bg-blue-50 text-blue-600 text-xs py-1.5 rounded font-medium group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                            Criar Estrutura
+                        </button>
+                    `;
+                    div.onclick = () => carregarEstruturador(ideia);
+                    lista.appendChild(div);
+                });
+
+                // Restaura botão e mostra resultados
+                btn.disabled = false;
+                btnText.innerHTML = '<i class="fa-solid fa-search mr-2"></i> Buscar Ideias';
+                resultado.classList.remove('hidden');
+                resultado.classList.add('fade-in');
+            }, 800); // 800ms delay para simular rede
+        }
+
+        function carregarEstruturador(topico) {
+            const secaoEstruturador = document.getElementById('secaoEstruturador');
+            document.getElementById('topicoSelecionado').innerText = topico;
+            
+            // Gera um título H1 com gatilhos
+            document.getElementById('artigoTitulo').value = `${topico} [Guia Atualizado 2026]`;
+
+            // Gera uma estrutura de artigo baseada em boas práticas de SEO jurídico (simulado)
+            const estrutura = `ESTRUTURA SUGERIDA PARA SEU BLOG/ARTIGO JURÍDICO:
+
+1. Introdução (H2: O que você precisa saber sobre [Tema])
+   - Responda a pergunta do título logo de cara de forma simples (sem "juridiquês").
+   - Crie empatia com a dor do leitor.
+
+2. Quais são os seus Direitos? (H2)
+   - Cite a lei de forma explicada (ex: O Código de Defesa do Consumidor garante...).
+   - Liste 3 pontos principais usando bullet points (facilita a leitura).
+
+3. Casos Comuns e Exemplos Práticos (H2)
+   - Dê um exemplo de um "João" ou "Maria" passando pelo mesmo problema.
+   - Mostre como a situação foi resolvida.
+
+4. Quais documentos eu preciso reunir? (H2)
+   - Faça um checklist prático para a pessoa já começar a se preparar.
+   - Ex: RG, Contrato assinado, Prints do WhatsApp, etc.
+
+5. Conclusão e Próximos Passos (H2)
+   - Resuma a solução.
+   - Explique que cada caso é único e precisa de análise técnica.`;
+
+            document.getElementById('artigoEstrutura').innerText = estrutura;
+
+            // Mostra a seção
+            secaoEstruturador.classList.remove('hidden');
+            secaoEstruturador.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function gerarCTA() {
+            let numero = document.getElementById('numeroWhatsapp').value;
+            // Limpa tudo que não for número
+            numero = numero.replace(/\D/g, '');
+
+            if (numero.length < 10) {
+                mostrarAlerta('Por favor, insira um número de WhatsApp válido com DDD.');
+                return;
+            }
+
+            // Formata o número (adiciona 55 se não tiver)
+            if (!numero.startsWith('55')) {
+                numero = '55' + numero;
+            }
+
+            const topicoAtual = document.getElementById('topicoSelecionado').innerText;
+            const mensagemEncoded = encodeURIComponent(`Olá, li seu artigo sobre "${topicoAtual}" e gostaria de agendar uma consulta para o meu caso.`);
+            
+            const linkWa = `https://wa.me/${numero}?text=${mensagemEncoded}`;
+            
+            const ctaCompleto = `Ainda com dúvidas sobre seu caso? A lei pode ser complexa, mas você não precisa enfrentar isso sozinho. 
+
+👉 [CLIQUE AQUI](${linkWa}) para falar diretamente comigo pelo WhatsApp e agendar uma análise prévia do seu caso com um advogado especialista.`;
+
+            const textoCTAEl = document.getElementById('textoCTA');
+            // Formata visualmente para a tela, mas guarda o texto real para cópia
+            textoCTAEl.innerHTML = ctaCompleto.replace(/\n/g, '<br>').replace(/\[CLIQUE AQUI\]\((.*?)\)/, '<a href="$1" target="_blank" class="text-blue-600 underline font-bold">CLIQUE AQUI</a>');
+            
+            // Guarda o texto cru num atributo de dados para copiar
+            textoCTAEl.dataset.rawText = ctaCompleto;
+
+            document.getElementById('resultadoCTA').classList.remove('hidden');
+        }
+
+        function copiarCTA() {
+            const textoParaCopiar = document.getElementById('textoCTA').dataset.rawText;
+            
+            if (!textoParaCopiar) return;
+
+            // Uso do método antigo para compatibilidade em iframes
+            const textarea = document.createElement('textarea');
+            textarea.value = textoParaCopiar;
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+                const msg = document.getElementById('msgCopiado');
+                msg.classList.remove('hidden');
+                setTimeout(() => msg.classList.add('hidden'), 2000);
+            } catch (err) {
+                console.error('Erro ao copiar: ', err);
+                mostrarAlerta('Não foi possível copiar o texto.');
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        function mostrarAlerta(msg) {
+            // Substituição do window.alert por um toast simples criado dinamicamente
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 right-4 bg-red-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 fade-in flex items-center';
+            toast.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-2"></i> ${msg}`;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => toast.remove(), 500);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
